@@ -61,14 +61,7 @@ dev = [
     "ruff>=0.17.3",
     "rust-just>=1.59.0",
 {% if doc_generator == "sphinx" %}
-{# Sphinx 9.1 requires Python 3.12; Sphinx 9.2 requires Python 3.13. #}
-{% if python_version_info >= [3, 13] %}
     "sphinx>=9.2.0",
-{% elif python_version_info >= [3, 12] %}
-    "sphinx>=9.1.1",
-{% else %}
-    "sphinx>=9.0.4",
-{% endif %}
 {% endif %}
     "ty>=0.0.92",
     "typos>=1.51.1",

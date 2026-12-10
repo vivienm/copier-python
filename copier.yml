@@ -130,8 +130,8 @@ python_version:
   validator: >
     {%- if not python_version | regex_search('^3\\.\\d{1,2}\\Z') -%}
     The Python version must be in the format "3.x".
-    {%- elif python_version.split('.')[1] | int < 11 -%}
-    This template requires Python 3.11 or newer.
+    {%- elif python_version.split('.')[1] | int < 13 -%}
+    This template requires Python 3.13 or newer.
     {%- endif -%}
 
 python_version_info:
