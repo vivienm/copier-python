@@ -17,38 +17,24 @@ jobs:
         uses: "actions/checkout@v7"
 {% if build_system == "maturin" %}
       - name: "Install the Rust toolchain"
-        uses: "dtolnay/rust-toolchain@stable"
+        uses: "actions-rust-lang/setup-rust-toolchain@v1"
         with:
+          toolchain: "stable"
           components: "clippy, rustfmt"
+          cache-bin: false
       - name: "Install sccache"
         uses: "mozilla-actions/sccache-action@v0.0.11"
       - name: "Install development tools"
         uses: "taiki-e/install-action@v2"
         with:
           tool: "cargo-audit"
+      - name: "Fetch Rust dependencies"
+        run: "cargo fetch --locked"
 {% endif %}
       - name: "Install uv"
         uses: "astral-sh/setup-uv@v10.3.2"
         with:
           enable-cache: true
-{% if build_system == "maturin" %}
-      - name: "Cache Cargo directories"
-        uses: "actions/cache@v6"
-        with:
-{# Directory ~/.cargo/bin/ is populated by taiki-e/install-action, we don't want to cache it #}
-          path: |
-            ~/.cargo/registry/index/
-            ~/.cargo/registry/cache/
-            ~/.cargo/git/db/
-            ~/.cargo/.crates.toml
-            ~/.cargo/.crates2.json
-            ~/.cargo/advisory-db/
-            target/
-          key: "${{ '{{' }} runner.os {{ '}}' }}-cargo-${{ '{{' }} hashFiles('Cargo.lock') {{ '}}' }}"
-          restore-keys: "${{ '{{' }} runner.os {{ '}}' }}-cargo-"
-      - name: "Fetch Rust dependencies"
-        run: "cargo fetch --locked"
-{% endif %}
       - name: "Run Just"
 {% if build_system == "maturin" %}
         run: |
