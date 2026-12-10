@@ -35,7 +35,11 @@ cd path/to/your/project
 git init
 ```
 
-If you enabled `nix_flake`, use [Nix with flakes enabled](https://wiki.nixos.org/wiki/Flakes). Track the generated files and enter the development shell, which provides Python, uv and the development tools (including Rust tools for maturin):
+If you enabled `nix_flake`, use Nix with flakes enabled. [Flakes setup](https://wiki.nixos.org/wiki/Flakes)
+
+On NixOS, set `programs.nix-ld.enable = true;` and apply the system configuration so that tools installed from PyPI, such as Ruff and Just, can run. [Nix-ld setup](https://wiki.nixos.org/wiki/Nix-ld)
+
+Track the generated files and enter the development shell, which provides Python, uv and the development tools (including Rust tools for maturin).
 
 ```bash
 git add .
@@ -66,7 +70,12 @@ uv run ruff format
 uv run just ci
 ```
 
-For applications with `nix_flake` enabled, `nix flake check` builds the application and, if you selected pytest, runs its tests using the dependencies from `uv.lock`.
+If you enabled `nix_flake` for an application, add the lockfiles to Git before running the flake checks. Nix builds the application and runs its CLI with `--help`. If you selected pytest, Nix also runs the tests using the dependencies from `uv.lock`.
+
+```bash
+git add flake.lock uv.lock
+nix flake check
+```
 
 If you enabled `github_pages`, [configure your GitHub repository](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) before the first push to its default branch: in **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. The generated workflow will then publish the project documentation.
 

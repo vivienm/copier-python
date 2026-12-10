@@ -87,7 +87,7 @@
       packages = eachSystem (pkgs: {
         default =
           let
-            mainProgram = "{{ script_name }}";
+            mainProgram = lib.head (builtins.attrNames pyprojectToml.project.scripts);
 
             pythonSet = pythonSetFor pkgs;
 
@@ -111,6 +111,7 @@
             ''
               mkdir -p $out/bin
               ln -s ${virtualenv}/bin/${mainProgram} $out/bin/${mainProgram}
+              "$out/bin/${mainProgram}" --help >/dev/null
             '';
       });
 
