@@ -11,7 +11,7 @@ Generated projects require Python 3.13 or newer (3.15 by default).
 * Pre-configured tools for code formatting, quality analysis, documentation and testing:
   * [ruff](https://docs.astral.sh/ruff/)
   * [ty](https://docs.astral.sh/ty/)
-  * [pytest](https://docs.pytest.org/en/stable/)
+  * [pytest](https://docs.pytest.org/en/stable/) for applications and libraries
   * [sphinx](https://sphinx-doc.org/) ([furo theme](https://pradyunsg.me/furo/))
   * uv audit
 * Task automation with [just](https://github.com/casey/just).

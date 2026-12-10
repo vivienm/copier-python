@@ -50,6 +50,10 @@ build_system:
     - "hatchling"
     - "maturin"
   default: "uv"
+  validator: >
+    {%- if project_type == 'bare' and build_system != 'uv' -%}
+    This template does not configure a build system for bare projects.
+    {%- endif -%}
 
 project_description:
   help: "Project description"
@@ -148,16 +152,16 @@ python_version_info:
   default: "[{{ python_version.split('.')[0] | int }}, {{ python_version.split('.')[1] | int }}]"
 
 test_runner:
+  when: "{{ project_type != 'bare' }}"
   help: "Test runner"
   type: "str"
   choices:
     - "pytest"
     - "none"
-  default: >
-    {%- if project_type == 'bare' -%}
-    none
-    {%- else -%}
-    pytest
+  default: "{{ 'none' if project_type == 'bare' else 'pytest' }}"
+  validator: >
+    {%- if project_type == 'bare' and test_runner != 'none' -%}
+    This template configures pytest for applications and libraries only.
     {%- endif -%}
 
 doc_generator:
@@ -172,6 +176,10 @@ doc_generator:
     sphinx
     {%- else -%}
     none
+    {%- endif -%}
+  validator: >
+    {%- if project_type == 'bare' and doc_generator != 'none' -%}
+    This template configures Sphinx for applications and libraries only.
     {%- endif -%}
 
 nix_flake:

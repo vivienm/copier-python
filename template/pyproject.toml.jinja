@@ -101,7 +101,7 @@ addopts = [
 testpaths = [
 {% if build_system == "maturin" %}
     "python",
-{% elif project_type != "bare" %}
+{% else %}
     "src",
 {% endif %}
     "tests",
