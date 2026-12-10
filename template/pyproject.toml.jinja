@@ -26,8 +26,8 @@ dependencies = []
 {% endif %}
 
 [project.urls]
-{% if pages_url %}
-Documentation = {{ toml_string(pages_url ~ "/docs/") }}
+{% if github_pages %}
+Documentation = {{ toml_string(documentation_url) }}
 {% endif %}
 {% if repo_url %}
 Repository = {{ toml_string(repo_url) }}

@@ -234,12 +234,16 @@ repo_url:
     {%- endif -%}
 
 github_pages:
-  when: "{{ forge == 'github' and doc_generator != 'none' }}"
+  when: "{{ forge == 'github' and project_type != 'bare' and doc_generator == 'sphinx' }}"
   help: "Enable GitHub Pages"
   type: "bool"
-  default: "{{ forge == 'github' and doc_generator != 'none' }}"
+  default: "{{ forge == 'github' and project_type != 'bare' and doc_generator == 'sphinx' }}"
+  validator: >
+    {%- if github_pages and (forge != 'github' or project_type == 'bare' or doc_generator != 'sphinx') -%}
+    GitHub Pages is only available for applications and libraries hosted on GitHub with Sphinx documentation.
+    {%- endif -%}
 
-pages_url:
+documentation_url:
   when: false
   default: >
     {%- if github_pages -%}
@@ -247,4 +251,5 @@ pages_url:
     {%- if github_repo | lower != ((github_user | lower) ~ '.github.io') -%}
     /{{ github_repo }}
     {%- endif -%}
+    /docs/
     {%- endif -%}
