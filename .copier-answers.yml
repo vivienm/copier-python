@@ -1,6 +1,6 @@
 # Changes here will be overwritten by Copier. NEVER EDIT MANUALLY.
 
-_commit: e822c60
+_commit: e7d6742
 _src_path: git@github.com:vivienm/copier-copier
 copyright_holder: Vivien Maisonneuve
 copyright_year: 2024
@@ -10,4 +10,5 @@ github_user: vivienm
 license: MIT
 project_description: An opinionated Copier template for Python projects.
 project_name: Python project template
+project_slug: python-project-template
 user_name: Vivien Maisonneuve
