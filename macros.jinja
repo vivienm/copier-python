@@ -1,3 +1,17 @@
+{% macro python_package_name_error(name, project_type) -%}
+{%- if not name | regex_search('^[a-z][a-z0-9]*([-_][a-z0-9]+)*\\Z') -%}
+You must provide a valid Python package name.
+{%- elif project_type != 'bare' and name | replace('-', '_') in [
+  'False', 'None', 'True', 'and', 'as', 'assert', 'async', 'await',
+  'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except',
+  'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is',
+  'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return',
+  'try', 'while', 'with', 'yield',
+] -%}
+The package name must not be a Python keyword.
+{%- endif -%}
+{%- endmacro %}
+
 {# Prefer the Python quote style that needs fewer escapes, as Ruff does. #}
 {% macro python_string(value) -%}
 {{ ('%r' | format(value)) if value.count('"') > value.count("'") else value | to_json(ensure_ascii=False) }}

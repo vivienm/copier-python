@@ -107,21 +107,15 @@ copyright_year:
     {%- endif -%}
 
 package_name:
-  help: "Python package name e.g. on PyPI (dashes are recommended over underscores)"
+  help: >-
+    Python package name (prefer hyphens over underscores and avoid standard library module names like logging)
   type: "str"
-  default: "{{ project_slug }}"
+  default: >-
+    {%- from 'macros.jinja' import python_package_name_error -%}
+    {{ project_slug if not python_package_name_error(project_slug, project_type) else UNSET }}
   validator: >
-    {%- if not package_name | regex_search('^[a-z][a-z0-9]*([-_][a-z0-9]+)*\\Z') -%}
-    You must provide a valid Python package name.
-    {%- elif project_type != 'bare' and package_name | replace('-', '_') in [
-      'False', 'None', 'True', 'and', 'as', 'assert', 'async', 'await',
-      'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except',
-      'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is',
-      'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return',
-      'try', 'while', 'with', 'yield',
-    ] -%}
-    The package name must not be a Python keyword.
-    {%- endif -%}
+    {%- from 'macros.jinja' import python_package_name_error -%}
+    {{ python_package_name_error(package_name, project_type) }}
 
 module_name:
   when: false
