@@ -9,6 +9,7 @@ authors = [
     { name = {{ toml_string(user_name) }}, email = {{ toml_string(user_email) }} },
 ]
 license = "{% if license == 'Proprietary' %}LicenseRef-Proprietary{% else %}{{ license }}{% endif %}"
+license-files = ["LICENSE"]
 classifiers = ["Private :: Do Not Upload"]
 requires-python = ">={{ python_version }}"
 {% if project_type == "application" %}
