@@ -20,7 +20,7 @@ Generated projects require Python 3.11 or newer (3.15 by default).
 
 ## Quickstart
 
-First, install [uv](https://docs.astral.sh/uv/) and [Copier](https://copier.readthedocs.io/en/stable/#installation).
+First, install [uv](https://docs.astral.sh/uv/) and [Copier 9.19.1 or later](https://copier.readthedocs.io/en/stable/#installation).
 
 Then, to create a new project based on this template, run the following command and fill in the form:
 
@@ -72,7 +72,9 @@ If you enabled `github_pages`, [configure your GitHub repository](https://docs.g
 
 You are now ready to start coding!
 
-Later, to update your project as this template evolves, run:
+To enable future updates, commit the generated files, including `.copier-answers.yml`.
+
+When you want to update, run the following command from the generated project's directory with a clean working tree.
 
 ```bash
 copier update --skip-answered

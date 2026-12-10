@@ -1,3 +1,6 @@
+# Keep repository-specific defaults outside the shared file to avoid conflicts on self-update.
+!include copier-overrides.yml
+---
 _envops:
   trim_blocks: true
 
@@ -85,8 +88,8 @@ copyright_year:
   type: "int"
   default: "{{ copyright_year | default('%Y' | strftime) }}"
   validator: >
-    {%- if not 2020 <= copyright_year <= 2100 -%}
-    You must provide a valid year between 2020 and 2100.
+    {%- if not 2000 <= copyright_year <= 2100 -%}
+    You must provide a copyright year from 2000 to 2100.
     {%- endif -%}
 
 package_name:
@@ -181,27 +184,30 @@ forge:
 
 github_user:
   when: "{{ forge == 'github' }}"
-  help: "GitHub account (username or organization)"
+  help: "GitHub account name (username or organization, without @)"
   type: "str"
   placeholder: "jdoe"
   validator: >
-    {%- if not github_user -%}
-    You must provide a GitHub account.
+    {%- if not (github_user | regex_search('(?ai)\A[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?\Z')) -%}
+    Use letters, digits, hyphens, or underscores, and start and end with a letter or digit.
     {%- endif -%}
+
+github_repo_pattern:
+  when: false
+  default: '(?ai)\A(?!\.{1,2}\Z)(?!.*\.(?:git|wiki)\Z)[a-z0-9._-]{1,100}\Z'
 
 github_repo:
   when: "{{ forge == 'github' }}"
   help: "Name of the GitHub repository"
   type: "str"
-  default: >
-    {%- if project_type == 'library' -%}
-    python-{{ project_slug }}
-    {%- else -%}
-    {{ project_slug }}
-    {%- endif -%}
+  default: >-
+    {%- set prefix = github_repo_prefix | default('python-' if project_type == 'library' else '') -%}
+    {%- set candidate = prefix ~ project_slug -%}
+    {{ candidate if candidate | regex_search(github_repo_pattern) else UNSET }}
   validator: >
-    {%- if not github_repo -%}
-    You must provide a repository name.
+    {%- if not (github_repo | regex_search(github_repo_pattern)) -%}
+    Enter a valid GitHub repository name of up to 100 characters using only ASCII letters, digits, periods, hyphens, or underscores.
+    The names . and .. and the suffixes .git and .wiki are reserved.
     {%- endif -%}
 
 repo_url:
