@@ -81,10 +81,12 @@ If you enabled `github_pages`, [configure your GitHub repository](https://docs.g
 
 You are now ready to start coding!
 
-To enable future updates, commit the generated files, including `.copier-answers.yml`.
+Before the first push, commit the project files, including `.copier-answers.yml` and `uv.lock`. Include `Cargo.lock` if you chose maturin and `flake.lock` if you enabled Nix. GitHub Actions requires the dependency lockfiles, and Copier uses `.copier-answers.yml` to update the project.
 
 When you want to update, run the following command from the generated project's directory with a clean working tree.
 
 ```bash
 copier update --skip-answered
 ```
+
+After resolving any conflicts, run `uv lock` and commit `uv.lock` with the other changes. If you chose maturin, also run `cargo update --workspace` and commit any changes to `Cargo.lock`.
