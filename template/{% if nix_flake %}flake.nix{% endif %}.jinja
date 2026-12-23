@@ -149,6 +149,9 @@
 
             packages = [
               pkgs.just
+{% if forge == "github" %}
+              pkgs.pinact
+{% endif %}
               pkgs.uv
               python
 {% if build_system == "maturin" %}

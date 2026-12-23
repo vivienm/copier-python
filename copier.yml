@@ -8,6 +8,59 @@ _envops:
 
 _subdirectory: "template"
 
+_message_after_copy: |
+  From the generated project directory, initialize Git.
+
+      git init
+  {% if nix_flake %}
+      git add .
+      nix develop
+  {% elif build_system == 'maturin' %}
+
+  Install Rust with rustup if needed, then run:
+
+      rustup component add rustfmt clippy
+      cargo install --locked cargo-audit
+  {% endif %}
+
+  Resolve the dependencies, format the code, and run the checks:
+
+  {% if build_system == 'maturin' %}
+      cargo generate-lockfile
+      cargo fmt
+  {% endif %}
+      uv sync
+      uv run ruff format
+      uv run just ci
+  {% if nix_flake and project_type == 'application' %}
+
+  To run the flake checks:
+
+      git add flake.lock uv.lock
+      nix flake check
+  {% endif %}
+  {% if forge == 'github' %}
+
+  {% if not nix_flake %}
+  Install pinact from https://github.com/suzuki-shunsuke/pinact/blob/main/INSTALL.md.
+  {% endif %}
+  To update and pin the GitHub Actions references, run:
+
+      pinact run --update
+
+  Review the workflow changes before committing. Updates can include new major versions.
+  {% endif %}
+
+  Run `git add .` after setup, then commit the project files, including
+  .copier-answers.yml and uv.lock.
+  {% if build_system == 'maturin' and nix_flake %}
+  Also commit Cargo.lock and flake.lock.
+  {% elif build_system == 'maturin' %}
+  Also commit Cargo.lock.
+  {% elif nix_flake %}
+  Also commit flake.lock.
+  {% endif %}
+
 project_name:
   help: "Project name"
   type: "str"

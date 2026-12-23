@@ -53,19 +53,17 @@ rustup component add rustfmt clippy
 cargo install --locked cargo-audit
 ```
 
-Upgrade the dependencies and update their minimum versions in `pyproject.toml`:
+If you chose maturin, resolve the Rust dependencies allowed by `Cargo.toml` and format the Rust code:
 
 ```bash
-uv lock
-uvx uv-bump
-uv sync
+cargo generate-lockfile
+cargo fmt
 ```
 
-If you chose the uv build backend, also update the `uv_build` requirement in `pyproject.toml` for your uv version (`uv --version`), following the [upstream recommendation](https://docs.astral.sh/uv/concepts/build-backend/#using-the-uv-build-backend).
-
-Format the generated Python files, then run the checks:
+Resolve and install the dependencies allowed by `pyproject.toml`, format the Python code, and run the checks:
 
 ```bash
+uv sync
 uv run ruff format
 uv run just ci
 ```
@@ -77,11 +75,19 @@ git add flake.lock uv.lock
 nix flake check
 ```
 
+If you chose GitHub, you can update and pin the workflow actions before the first commit. The Nix development shell includes pinact. For other setups, follow the [pinact installation guide](https://github.com/suzuki-shunsuke/pinact/blob/main/INSTALL.md).
+
+```bash
+pinact run --update
+```
+
+Review the workflow changes before committing. Updates can include new major versions.
+
 If you enabled `github_pages`, [configure your GitHub repository](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) before the first push to its default branch: in **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. The generated workflow will then publish the project documentation.
 
 You are now ready to start coding!
 
-Before the first push, commit the project files, including `.copier-answers.yml` and `uv.lock`. Include `Cargo.lock` if you chose maturin and `flake.lock` if you enabled Nix. GitHub Actions requires the dependency lockfiles, and Copier uses `.copier-answers.yml` to update the project.
+Run `git add .` after the setup steps, then commit the project files, including `.copier-answers.yml` and `uv.lock`. Include `Cargo.lock` if you chose maturin and `flake.lock` if you enabled Nix. GitHub Actions requires the dependency lockfiles, and Copier uses `.copier-answers.yml` to update the project.
 
 When you want to update, run the following command from the generated project's directory with a clean working tree.
 
