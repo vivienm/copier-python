@@ -29,8 +29,10 @@
   outputs =
     {
       nixpkgs,
-{% if project_type == "application" %}
+{% if project_type == "application" or forge == "github" %}
       self,
+{% endif %}
+{% if project_type == "application" %}
       pyproject-nix,
       uv2nix,
       pyproject-build-systems,
@@ -115,7 +117,10 @@
             '';
       });
 
+{% endif %}
+{% if project_type == "application" or forge == "github" %}
       checks = lib.genAttrs systems (system: {
+{% if project_type == "application" %}
         package = self.packages.${system}.default;
 {% if test_runner == "pytest" %}
 
@@ -136,6 +141,21 @@
             installPhase = "touch $out";
           };
 {% endif %}
+{% endif %}
+{% if forge == "github" %}
+{% if project_type == "application" %}
+
+{% endif %}
+        zizmor =
+          let
+            pkgs = pkgsFor.${system};
+          in
+          pkgs.runCommand "zizmor-check" { nativeBuildInputs = [ pkgs.zizmor ]; } ''
+            cd "${self}"
+            zizmor --offline --strict-collection .
+            touch "$out"
+          '';
+{% endif %}
       });
 
 {% endif %}
@@ -153,6 +173,9 @@
               pkgs.pinact
 {% endif %}
               pkgs.uv
+{% if forge == "github" %}
+              pkgs.zizmor
+{% endif %}
               python
 {% if build_system == "maturin" %}
               pkgs.cargo

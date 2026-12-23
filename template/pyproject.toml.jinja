@@ -66,6 +66,9 @@ dev = [
 {% endif %}
     "ty>=0.0.92",
     "typos>=1.51.1",
+{% if forge == "github" %}
+    "zizmor>=1.33.1",
+{% endif %}
 ]
 {% if build_system == "maturin" %}
 

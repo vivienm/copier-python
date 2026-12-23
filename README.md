@@ -50,7 +50,7 @@ Otherwise, if you chose maturin, install Rust using rustup, then install the req
 
 ```bash
 rustup component add rustfmt clippy
-cargo install --locked cargo-audit
+cargo +stable install --locked cargo-audit
 ```
 
 If you chose maturin, resolve the Rust dependencies allowed by `Cargo.toml` and format the Rust code:
@@ -68,7 +68,9 @@ uv run ruff format
 uv run just ci
 ```
 
-If you enabled `nix_flake` for an application, add the lockfiles to Git before running the flake checks. Nix builds the application and runs its CLI with `--help`. If you selected pytest, Nix also runs the tests using the dependencies from `uv.lock`.
+For GitHub projects, `uv run just ci` also audits GitHub Actions with zizmor. Run `uv run just zizmor` to run the audit on its own.
+
+If you enabled `nix_flake`, validate the flake after adding the lockfiles to Git. For applications, Nix builds the CLI, runs it with `--help`, and runs pytest if selected. For GitHub projects, Nix runs zizmor offline.
 
 ```bash
 git add flake.lock uv.lock

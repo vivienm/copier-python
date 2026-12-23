@@ -2,7 +2,7 @@ ci: lint audit{% if doc_generator != "none" %} docs{% endif %}{% if build_system
 
 lint:{% if build_system == "maturin" %} cargo-fmt cargo-clippy{% endif %} ruff ty typos
 
-audit:{% if build_system == "maturin" %} cargo-audit{% endif %} uv-audit
+audit:{% if build_system == "maturin" %} cargo-audit{% endif %} uv-audit{% if forge == "github" %} zizmor{% endif %}{{ '' }}
 {% if doc_generator != "none" %}
 
 docs: {{ doc_generator }}
@@ -75,6 +75,11 @@ sphinx:
 {% endif %}
 uv-audit:
     uv audit
+{% if forge == "github" %}
+
+zizmor:
+    uv run zizmor --offline --strict-collection --format "${ZIZMOR_FORMAT:-plain}" .
+{% endif %}
 
 typos:
     uv run typos

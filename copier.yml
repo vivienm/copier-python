@@ -20,7 +20,7 @@ _message_after_copy: |
   Install Rust with rustup if needed, then run:
 
       rustup component add rustfmt clippy
-      cargo install --locked cargo-audit
+      cargo +stable install --locked cargo-audit
   {% endif %}
 
   Resolve the dependencies, format the code, and run the checks:
@@ -32,9 +32,9 @@ _message_after_copy: |
       uv sync
       uv run ruff format
       uv run just ci
-  {% if nix_flake and project_type == 'application' %}
+  {% if nix_flake %}
 
-  To run the flake checks:
+  Validate the flake after adding the lockfiles to Git.
 
       git add flake.lock uv.lock
       nix flake check
