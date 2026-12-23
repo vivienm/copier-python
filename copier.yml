@@ -11,7 +11,7 @@ _subdirectory: "template"
 _message_after_copy: |
   From the generated project directory, initialize Git.
 
-      git init
+      git init -b main
   {% if nix_flake %}
       git add .
       nix develop
@@ -49,6 +49,11 @@ _message_after_copy: |
       pinact run --update
 
   Review the workflow changes before committing. Updates can include new major versions.
+  {% endif %}
+  {% if github_pages %}
+
+  Before the first push to the default branch, set Source to GitHub Actions under
+  Settings > Pages > Build and deployment in your GitHub repository.
   {% endif %}
 
   Run `git add .` after setup, then commit the project files, including

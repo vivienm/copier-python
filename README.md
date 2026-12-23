@@ -32,7 +32,7 @@ Go to the project directory and initialize a Git repository:
 
 ```bash
 cd path/to/your/project
-git init
+git init -b main
 ```
 
 If you enabled `nix_flake`, use Nix with flakes enabled. [Flakes setup](https://wiki.nixos.org/wiki/Flakes)
@@ -83,7 +83,7 @@ pinact run --update
 
 Review the workflow changes before committing. Updates can include new major versions.
 
-If you enabled `github_pages`, [configure your GitHub repository](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) before the first push to its default branch: in **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. The generated workflow will then publish the project documentation.
+If you enabled `github_pages`, set **Source** to **GitHub Actions** under **Settings → Pages → Build and deployment** in your GitHub repository before the first push to its default branch. The generated workflow publishes the project documentation. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow)
 
 You are now ready to start coding!
 
