@@ -4,6 +4,8 @@ on:
   push:
   pull_request:
 
+permissions: {}
+
 concurrency:
   group: "ci-${{ '{{' }} github.ref {{ '}}' }}"
   cancel-in-progress: true
@@ -11,10 +13,14 @@ concurrency:
 jobs:
   just:
     name: "Just"
+    permissions:
+      contents: "read" # Check out the repository.
     runs-on: "ubuntu-latest"
     steps:
       - name: "Checkout"
         uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
+        with:
+          persist-credentials: false
 {% if build_system == "maturin" %}
       - name: "Install the Rust toolchain"
         uses: "actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659" # v1.17.0
@@ -67,8 +73,8 @@ jobs:
     if: "github.ref == format('refs/heads/{0}', github.event.repository.default_branch)"
     needs: "just"
     permissions:
-      pages: "write"
-      id-token: "write"
+      pages: "write" # Deploy the documentation to GitHub Pages.
+      id-token: "write" # Authenticate the deployment with GitHub Pages via OIDC.
     environment:
       name: "github-pages"
       url: "{{ documentation_url }}"
